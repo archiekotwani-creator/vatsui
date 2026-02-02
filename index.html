@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine Vatsu ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffccd5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+            border: 3px solid #ff4081;
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            color: #333;
+            margin: 25px 0;
+            line-height: 1.6;
+        }
+        
+        .valentine-name {
+            color: #ff4081;
+            font-weight: bold;
+            font-size: 1.6rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 16px 45px;
+            font-size: 1.6rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            position: relative;
+            min-width: 150px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+        }
+        
+        .no-btn {
+            background: linear-gradient(135deg, #f44336, #c62828);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .yes-btn:hover {
+            background: linear-gradient(135deg, #45a049, #1B5E20);
+        }
+        
+        .no-btn:hover {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+        }
+        
+        .date-options {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s ease;
+        }
+        
+        .date-options h2 {
+            color: #ff4081;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .date-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .date-btn {
+            padding: 14px 25px;
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 160px;
+        }
+        
+        .date-btn:hover {
+            background: linear-gradient(135deg, #8e24aa, #6a1b9a);
+            transform: scale(1.05);
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            z-index: 1;
+            text-shadow: 0 0 8px rgba(255, 64, 129, 0.5);
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(10px, -20px) rotate(5deg) scale(1.1);
+            }
+            50% {
+                transform: translate(-15px, 10px) rotate(-5deg) scale(0.9);
+            }
+            75% {
+                transform: translate(20px, -10px) rotate(3deg) scale(1.05);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .guddu-text {
+            font-size: 2.2rem;
+            color: #ff4081;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        .footer {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                padding: 14px 35px;
+                font-size: 1.4rem;
+            }
+            
+            .date-btn {
+                min-width: 140px;
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .guddu-text {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 220px;
+            }
+            
+            .date-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .date-btn {
+                width: 100%;
+                max-width: 220px;
+            }
+            
+            .guddu-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart balloons will be generated here -->
+    <div class="celebration" id="celebration"></div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine, <span class="valentine-name">Vatsu</span>? ❤️</h1>
+        
+        <div class="message" id="initial-message">
+            <p>Every moment with you is special, and I can't imagine celebrating Valentine's Day with anyone else.</p>
+            <p>Will you make me the happiest person and be my Valentine?</p>
+        </div>
+        
+        <div class="buttons-container" id="buttons-container">
+            <button class="btn yes-btn" id="yesBtn">
+                <i class="fas fa-heart"></i> YES!
+            </button>
+            <button class="btn no-btn" id="noBtn">
+                <i class="fas fa-times"></i> No
+            </button>
+        </div>
+        
+        <div class="date-options" id="dateOptions">
+            <h2>I knew you'd say yes! 😊💖</h2>
+            
+            <div class="guddu-text" id="gudduText">My Guddu said YES! Yayyyyy! 🎉</div>
+            
+            <p class="message">You've made me so happy! Now, which date would you prefer for our Valentine's celebration?</p>
+            
+            <div class="date-buttons">
+                <button class="date-btn" id="benneDate">
+                    <i class="fas fa-utensils"></i> Benne Date
+                </button>
+                <button class="date-btn" id="sunsetDate">
+                    <i class="fas fa-sun"></i> Sunset Date
+                </button>
+                <button class="date-btn" id="frankieDate">
+                    <i class="fas fa-star"></i> Frankie Date
+                </button>
+            </div>
+            
+            <div class="footer">
+                Made with love for Vatsu ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating heart balloons
+        function createHeartBalloons() {
+            const colors = ['#ff4081', '#ff6b9d', '#ff8fab'];
+            const body = document.body;
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                // Random properties
+                const size = Math.random() * 30 + 20; // 20px to 50px
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 15 + 15; // 15s to 30s
+                const delay = Math.random() * 5;
+                
+                // Apply styles
+                heart.style.fontSize = `${size}px`;
+                heart.style.color = color;
+                heart.style.left = `${posX}vw`;
+                heart.style.top = `${posY}vh`;
+                heart.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+                
+                body.appendChild(heart);
+            }
+        }
+        
+        // Move the "No" button when trying to click it
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const dateOptions = document.getElementById('dateOptions');
+        const initialMessage = document.getElementById('initial-message');
+        const buttonsContainer = document.getElementById('buttons-container');
+        const celebration = document.getElementById('celebration');
+        const gudduText = document.getElementById('gudduText');
+        
+        let moveCount = 0;
+        const noMessages = [
+            "Are you sure?",
+            "Think about it!",
+            "Pretty please?",
+            "I'll be so sad!",
+            "Give me a chance!",
+            "Try again!",
+            "Last chance!"
+        ];
+        
+        noBtn.addEventListener('mouseover', function() {
+            moveCount++;
+            
+            // Change button text after a few moves
+            if (moveCount <= noMessages.length) {
+                noBtn.innerHTML = `<i class="fas fa-times"></i> ${noMessages[moveCount-1]}`;
+            }
+            
+            // Move the button to a random position
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Calculate max positions
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            // Generate random positions
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Apply new position
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+            
+            // Make "Yes" button bigger after a few attempts
+            if (moveCount >= 3) {
+                yesBtn.style.transform = 'scale(1.1)';
+                yesBtn.style.transition = 'transform 0.3s ease';
+            }
+        });
+        
+        // When "Yes" is clicked
+        yesBtn.addEventListener('click', function() {
+            // Hide initial message and buttons
+            initialMessage.classList.add('hidden');
+            buttonsContainer.classList.add('hidden');
+            
+            // Show date options
+            dateOptions.style.display = 'block';
+            
+            // Show the "My Guddu said YES" text
+            gudduText.style.display = 'block';
+            
+            // Create celebration effect
+            createCelebrationHearts();
+        });
+        
+        // Create celebration hearts when "Yes" is clicked
+        function createCelebrationHearts() {
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤️';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = `${Math.random() * 25 + 15}px`;
+                    const colors = ['#ff4081', '#ff6b9d'];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${Math.random() * 100}vh`;
+                    heart.style.zIndex = '5';
+                    heart.style.opacity = '0.9';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = `float ${Math.random() * 4 + 2}s ease-in-out forwards`;
+                    
+                    celebration.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+        
+        // Date selection buttons
+        document.getElementById('benneDate').addEventListener('click', function() {
+            alert("💖 Perfect choice! A Benne Date it is! 🍽️\nI'll make reservations for a cozy dinner.");
+        });
+        
+        document.getElementById('sunsetDate').addEventListener('click', function() {
+            alert("🌅 How romantic! A Sunset Date sounds perfect!\nI'll find the perfect spot to watch the sunset together.");
+        });
+        
+        document.getElementById('frankieDate').addEventListener('click', function() {
+            alert("🎉 Awesome! A Frankie Date will be fun!\nLet's plan an evening full of surprises!");
+        });
+        
+        // Initialize the page with floating hearts
+        window.addEventListener('load', function() {
+            createHeartBalloons();
+            
+            // Initially hide the guddu text
+            gudduText.style.display = 'none';
+        });
+        
+        // Add click event to "No" button
+        noBtn.addEventListener('click', function() {
+            if (moveCount < 4) {
+                alert("I don't think you mean 'No' 😉\nTry the other button!");
+            } else {
+                alert("I know you want to say 'Yes' to your Guddu ❤️");
+            }
+        });
+    </script>
+</body>
+</html>
